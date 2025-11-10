@@ -1,10 +1,10 @@
-from flask import Flask, request
+from flask import Flask
 import json, time, redis, os
 
 app = Flask(__name__)
 
-REDIS_HOST = os.getenv("REDIS_HOST", "redis-server")
-r = redis.Redis(host=REDIS_HOST, port=6379, decode_responses=True)
+# Connect to Redis inside the Kubernetes cluster
+r = redis.StrictRedis(host='the-redis-server', port=6379, db=0)
 
 TTL_SECONDS = 600  # 10 minutes
 
@@ -41,4 +41,4 @@ def about():
     return html
 
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port = 5000)
+    app.run(host="0.0.0.0", port=5000)
